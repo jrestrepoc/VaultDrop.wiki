@@ -1,5 +1,3 @@
-Este archivo prepara la informacion tecnica para crear la pagina de GitHub Wiki titulada **Migracion a Microservicios (Strangler Pattern)**. No reemplaza la Wiki remota.
-
 ## Arquitectura original
 
 VaultDrop era un monolito modular Django con Django REST Framework. Las rutas web, autenticacion, billetera, catalogo, apertura de cajas, inventario y envio simulado se atendian desde el servicio `web`. La base local es SQLite, configurable por `DJANGO_DB_PATH`.
