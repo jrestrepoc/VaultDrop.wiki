@@ -132,6 +132,19 @@ curl http://127.0.0.1:8002/api/v2/catalogo/999999/
 docker-compose down
 ```
 
+## Impacto esperado en el sistema
+
+| Aspecto | Antes (monolito) | Después (Strangler v2) |
+|---|---|---|
+| Despliegue | Cualquier cambio en catálogo, imágenes o textos obligaba a reconstruir y reiniciar todo Django. | `catalog` se reconstruye por separado (`docker-compose up -d --build catalog`) sin reiniciar `web`. |
+| Carga | Las consultas públicas del catálogo (la ruta más visitada) competían con login, billetera y aperturas por los mismos workers de Django. | Las lecturas del catálogo las atiende Flask; los workers de Django quedan para operaciones transaccionales. |
+| Aislamiento de fallas | Un error en el catálogo podía tumbar toda la app. | Si `catalog` cae, Nginx responde 502 solo en `/api/v2/catalogo/`; `/api/v1/`, login, billetera e inventario siguen funcionando. |
+| Escalabilidad | Escalar el catálogo implicaba escalar todo el monolito. | Se pueden agregar réplicas de `catalog` detrás de Nginx sin tocar Django. |
+| Seguridad | Django exponía su puerto directamente. | Solo Nginx publica un puerto; `web` y `catalog` quedan en la red interna de Compose y Flask abre la base en solo lectura. |
+| Costo | — | Un contenedor más y un salto de red por petición (milisegundos). La base SQLite compartida sigue siendo el acoplamiento pendiente por resolver. |
+
+**Siguiente paso de la estrangulación:** migrar el frontend para que consuma `/api/v2/catalogo/`, retirar `GET /api/v1/cajas/` de Django cuando no tenga tráfico y darle al catálogo su propia base de datos (sincronizada por eventos).
+
 ## Limitaciones conocidas
 
 - La ruta v2 es de consulta; las mutaciones siguen en Django.
