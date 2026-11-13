@@ -25,6 +25,14 @@ La ruta `GET /api/v2/catalogo/` devuelve las cajas, sus ítems y sus probabilida
 
 La integración se comprobó en ambos sentidos. El equipo HanZi Mentor confirmó que puede mostrar las cajas desde el catálogo público de VaultDrop. En la EC2 de VaultDrop, el reto cargó un carácter de HanZi Mentor con cuatro opciones y mostró «¡Correcto! wǔ» al elegir la lectura de 五.
 
-La captura siguiente documenta el aviso de respaldo que se muestra si el servicio aliado deja de responder.
+### Prueba con HanZi Mentor disponible
+
+La captura muestra el carácter 五 y las cuatro opciones recibidas en VaultDrop, con la IP elástica visible en Safari.
+
+![Reto funcional con cuatro opciones de HanZi Mentor](https://raw.githubusercontent.com/jrestrepoc/VaultDrop/main/docs/evidencia/05-reto-funcional.jpg)
+
+### Aviso de respaldo
+
+Esta captura documenta qué muestra VaultDrop si el servicio aliado deja de responder.
 
 ![Reto de pinyin con el aviso de respaldo](https://raw.githubusercontent.com/jrestrepoc/VaultDrop/main/docs/evidencia/04-reto-pinyin.jpg)
