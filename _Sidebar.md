@@ -7,6 +7,7 @@
 - [Secuencia de apertura](Secuencia-de-apertura)
 - [API y Gateway](API-y-Gateway)
 - [Docker y despliegue en AWS](Docker-y-despliegue-en-AWS)
+- [Evidencia del despliegue en AWS](Evidencia-del-despliegue-en-AWS)
 - [Estructura de carpetas](Estructura-de-carpetas)
 - [Auditoría de UI/UX](Auditoría-de-UI-UX)
 - [Imágenes del catálogo](Imágenes-del-catálogo)
