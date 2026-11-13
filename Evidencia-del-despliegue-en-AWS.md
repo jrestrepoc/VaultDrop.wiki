@@ -23,6 +23,8 @@ La ruta `GET /api/v2/catalogo/` devuelve las cajas, sus ítems y sus probabilida
 
 ## Reto de pinyin
 
-La pantalla muestra el aviso de respaldo cuando HanZi Mentor no responde. Quedan pendientes la demostración con datos reales y la prueba del catálogo desde la aplicación del aliado, con ambas instancias encendidas.
+La integración se comprobó en ambos sentidos. El equipo HanZi Mentor confirmó que puede mostrar las cajas desde el catálogo público de VaultDrop. En la EC2 de VaultDrop, el reto cargó un carácter de HanZi Mentor con cuatro opciones y mostró «¡Correcto! wǔ» al elegir la lectura de 五.
+
+La captura siguiente documenta el aviso de respaldo que se muestra si el servicio aliado deja de responder.
 
 ![Reto de pinyin con el aviso de respaldo](https://raw.githubusercontent.com/jrestrepoc/VaultDrop/main/docs/evidencia/04-reto-pinyin.jpg)
